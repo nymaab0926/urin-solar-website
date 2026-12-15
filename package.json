@@ -1,0 +1,20 @@
+{
+  "name": "urin-solar-website",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "build": "node src/build.mjs",
+    "lint": "eslint src api tests",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@eslint/js": "9.39.1",
+    "@types/node": "22",
+    "eslint": "9.39.1",
+    "globals": "16.5.0",
+    "sharp": "0.34.5",
+    "typescript": "5.7.3"
+  },
+  "packageManager": "pnpm@9.12.3"
+}

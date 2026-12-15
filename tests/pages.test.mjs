@@ -1,0 +1,34 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
+import { catalog } from '../src/catalog.mjs';
+import '../src/build.mjs';
+
+test('all pages have Mongolian metadata, usable links, correct sales hours and valid local media', () => {
+  const pages = readdirSync('dist').filter((name) => name.endsWith('.html'));
+  assert.equal(pages.length, catalog.length + 10);
+  const titles = new Set(),
+    descriptions = new Set();
+  for (const path of pages) {
+    const page = readFileSync('dist/' + path, 'utf8');
+    const title = page.match(/<title>(.+?)<\/title>/)[1];
+    const description = page.match(/name="description" content="([^"]+)"/)[1];
+    assert.match(title, /[А-Яа-я]/);
+    assert.match(description, /[А-Яа-я]/);
+    titles.add(title);
+    descriptions.add(description);
+    assert.doesNotMatch(page, /хүргэлт|тээвэр|qpay|ebarimt/i);
+    assert.match(
+      page,
+      /name="keywords" content="нарны цахилгаан станц, нарны хавтан, LONGi, Dyness батерей, сэргээгдэх эрчим хүч, ногоон зээл"/,
+    );
+    for (const [, url] of page.matchAll(/(?:href|src)="(\/[^"]*)"/g)) {
+      assert(existsSync('dist' + url.split(/[?#]/)[0]), path + ' ' + url);
+    }
+    for (const m of page.matchAll(/9001-55(?:35|15)/g)) {
+      assert.match(page.slice(m.index, m.index + 60), /ажлын цагаар \(10:00–17:00\)/);
+    }
+  }
+  assert.equal(titles.size, pages.length);
+  assert.equal(descriptions.size, pages.length);
+});

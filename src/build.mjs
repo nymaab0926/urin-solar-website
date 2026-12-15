@@ -36,7 +36,12 @@ const guide=`<div class="guide"><h3>Улаанбаатар дахь угсрал
 const consult='<a class="btn" href="/order.html?mode=advice">Зөвлөгөө авах</a>';
 const distributor='LONGi нарны хавтан, DYNESS батерейн албан ёсны дистрибьютер.';
 const nav=[['packages','Багцууд'],['products','Бүтээгдэхүүн'],['how','Хэрхэн авах'],['about','Бидний тухай'],['contact','Холбоо барих']];
-const header=`<div class="top"><div class="wrap"><div>${icon('phone')}${sales('9001-5535')}</div><a href="/how.html#loan">${icon('leaf')}Ногоон зээлээр авах боломжтой</a><span id="social"></span></div></div>
+const facebook='https://www.facebook.com/profile.php?id=61585890045952';
+const instagram='https://www.instagram.com/urinsolarenergyllc/';
+const messenger='https://m.me/61585890045952';
+const fbIcon='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke="none" d="M22 12a10 10 0 1 0-11.7 9.86v-7H7.8V12h2.5V9.8c0-2.5 1.5-4 3.8-4 1 0 2.2.2 2.2.2v2.5H15c-1.3 0-1.6.7-1.6 1.6V12h2.8l-.5 2.86h-2.3v7A10 10 0 0 0 22 12Z"/></svg>';
+const chat=`<a class="chat" href="${messenger}" target="_blank" rel="noopener" aria-label="Мессенжерээр бичих" title="Мессенжерээр бичих"><svg viewBox="0 0 24 24" aria-hidden="true"><path stroke="none" fill="white" fill-rule="evenodd" d="M12 2C6 2 2 6 2 11.6c0 3 1.1 5.2 3.2 7V22l3.6-1.8c1 .4 2 .6 3.2.6 6 0 10-4 10-9.2C22 6 18 2 12 2ZM5.8 15l4.8-5.8 3.3 2.5 4.5-2.5-4.8 5.6-3.3-2.5z"/></svg></a>`;
+const header=`<div class="top"><div class="wrap"><div>${icon('phone')}${sales('9001-5535')}</div><a href="/how.html#loan">${icon('leaf')}Ногоон зээлээр авах боломжтой</a><a class="social" aria-label="Фэйсбүүк" href="${facebook}" target="_blank" rel="noopener">${fbIcon}<span>Фэйсбүүк</span></a></div></div>
 <header><div class="wrap"><button id="menu" aria-label="Цэс" aria-controls="nav" aria-expanded="false">${icon('menu')}</button>
 <a class="brand" href="/"><img src="/images/logo.png" width="146" height="54" alt="Урин Солар Энержи"></a>
 <nav id="nav">${nav.map(([key,text])=>`<a href="/${key}.html">${text}</a>`).join('')}</nav>
@@ -57,7 +62,7 @@ ${media('hero','Нарны цахилгаан станц',true)}</div></section>
 const warranties=`<div class="warranties wrap">${[['sun','30 жил','LONGi хавтангийн чадал'],['shield','15 жил','LONGi хавтангийн баталгаа'],['battery','10 жил','SUNGROW батерей'],['bolt','6.2–125 кВт','Иж бүрдэл багц']].map(([i,n,s])=>`<div>${icon(i)}<span><b>${n}</b><small>${s}</small></span></div>`).join('')}</div>`;
 const steps=`<ol class="steps">${[['Хэрэглээгээ тодорхойлох','Нэг зэрэг ажиллах төхөөрөмжүүдийн нийт чадлыг тооцно. Цахилгаан болон шалны халаалттай бол халаалтын чадлыг эхлээд тодорхойлно.'],['Шийдэл сонгох','Инвертерийн чадал нэг зэрэг ажиллах тоног төхөөрөмжийн нийт ачааллаас бага байж болохгүй.'],['Гэрээ байгуулах','Оффис дээр гэрээ байгуулж, бараагаа агуулахаас авна.'],['Суурилуулалт',install]].map(([h,p],i)=>`<li><b>0${i+1}</b><h3>${h}</h3><p>${p}</p></li>`).join('')}</ol>`;
 const about=`<div><h2>Яагаад Урин Солар гэж?</h2><p>${brand} нь ${distributor}</p><p>Бид төвийн сүлжээнээс бүрэн бие даасан системийг илүүд үздэг. Төсөвтөө тохируулан төвийн цахилгаантай хослуулж болно.</p><p>${panelWarranty} ${sungrowWarranty}</p>${consult}</div>`;
-const contact=`<div class="contact"><h2>Холбоо барих</h2><h3>Борлуулалт</h3>${sales('9001-5535')}${sales('9001-5515')}<h3>Оффис, агуулах</h3>${phone('9511-6587')} · ${phone('9522-0966')}${office}</div>`;
+const contact=`<div class="contact"><h2>Холбоо барих</h2><h3>Борлуулалт</h3>${sales('9001-5535')}${sales('9001-5515')}<h3>Оффис, агуулах</h3>${phone('9511-6587')} · ${phone('9522-0966')}${office}<p class="networks"><a href="${facebook}" target="_blank" rel="noopener">Фэйсбүүк ↗</a><a href="${instagram}" target="_blank" rel="noopener">Инстаграм ↗</a></p></div>`;
 const projects=`<section class="wrap block"><h2>Хийсэн ажлууд</h2><div class="projects">${Array.from({length:6},(_,i)=>media('projects-'+(i+1),'Суурилуулалтын зураг '+(i+1))).join('')}</div></section>`;
 const faq=`<section class="tint"><div class="wrap block split"><h2>Түгээмэл асуулт</h2><div>${[
  ['Үнэд угсралт орсон уу?',install+' '+guide],
@@ -105,7 +110,7 @@ function detail(p) {
 }
 function page(slug,title,body) {
  write(slug+'.html',`<!doctype html><html lang="mn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${title} — Урин Солар</title>
- <link rel="stylesheet" href="/style.css"><script type="module" src="/store.mjs"></script></head><body>${header}<main>${body}</main>${footer}</body></html>`);
+ <link rel="stylesheet" href="/style.css"><script type="module" src="/store.mjs"></script></head><body>${header}<main>${body}</main>${footer}${chat}</body></html>`);
 }
 page('index','Нарны цахилгаан станц',homeHero+warranties+listing(packages.filter(p=>p.featured),'home')+projects+faq+`<section class="wrap block split">${about}${contact}</section>`);
 page('packages','Иж бүрдэл багц',listing(packages,'packages'));

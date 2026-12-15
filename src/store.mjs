@@ -1,5 +1,7 @@
+import {add,initBasket} from './basket.mjs';
 import {findItem,money,unitPrice} from './catalog.mjs';
 const $=selector=>document.querySelector(selector);
+const elements = selector=>[...document.querySelectorAll(selector)].filter(el=>el instanceof HTMLElement);
 const params=new URLSearchParams(location.search);
 function toggle(button,section) {
   $(button).onclick=()=>{
@@ -21,8 +23,8 @@ document.addEventListener('keydown',e=>{
   }
 });
 if($('.grid')){
- const cards=[...document.querySelectorAll('.card')];
- const filters=[...document.querySelectorAll('[data-filter]')];
+ const cards=elements('.card');
+ const filters=elements('[data-filter]');
  const search=$('#query');
  if(search)search.value=params.get('q')||'';
  let category=filters.some(b=>b.dataset.filter===params.get('phase'))?params.get('phase'):'all';
@@ -50,8 +52,8 @@ if($('.grid')){
  $('#reset').onclick=()=>{category='all';if(search)search.value='';render();};
  render();
 }
-for(const btn of document.querySelectorAll('[data-thumb]'))btn.onclick=()=>{
-  for (const thumb of document.querySelectorAll('[data-thumb]'))thumb.setAttribute('aria-pressed',String(btn===thumb));
+for(const btn of elements('[data-thumb]'))btn.onclick=()=>{
+  for (const thumb of elements('[data-thumb]'))thumb.setAttribute('aria-pressed',String(btn===thumb));
   [...$('.gallery').children].forEach((el,i)=>el.hidden=i!==Number(btn.dataset.thumb));
 };
 const buy=$('[data-buy]');
@@ -73,7 +75,7 @@ if(buy){
  buy.oninput=update;
  buy.onsubmit=e=>{
    e.preventDefault();
-   const query=new URLSearchParams({item:product.id,qty:$('#quantity').value,extra:$('#extra')?.value||'0',without:$('#without')?.checked?'1':'0'});
-   location.href='/cart.html?'+query;
+   add({id:product.id,qty:Number($('#quantity').value),extra:Number($('#extra')?.value||0),without:Boolean($('#without')?.checked)});
  };
 }
+initBasket();

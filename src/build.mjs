@@ -1,3 +1,4 @@
+import {forms} from './forms.mjs';
 import {cpSync,existsSync,mkdirSync,writeFileSync,rmSync} from 'node:fs';
 import {catalog,packages,products,categories,installation,panelWarranty,sungrowWarranty,panelTiers,money,missing} from './catalog.mjs';
 import {illustration} from './art.mjs';
@@ -5,7 +6,7 @@ import {illustration} from './art.mjs';
 rmSync('dist',{recursive:true,force:true});
 mkdirSync('dist/art',{recursive:true});
 cpSync('public','dist',{recursive:true});
-for(const f of ['catalog.mjs','store.mjs'])cpSync('src/'+f,'dist/'+f);
+for(const f of ['catalog.mjs','store.mjs','order.mjs','basket.mjs'])cpSync('src/'+f,'dist/'+f);
 const write=(file,body)=>writeFileSync('dist/'+file,body);
 const paths={
  phone:'M5 3h3l2 5-2 2c1 3 3 5 6 6l2-2 5 2v3c0 2-2 3-4 2C10 19 5 14 3 7 2 5 3 3 5 3Z',
@@ -114,3 +115,8 @@ page('how','Хэрхэн авах вэ?',`<section class="block wrap"><h1>Хэр
 page('about','Бидний тухай',`<section class="wrap block"><h1>Бидний тухай</h1><div class="split">${about}${media('hero','Нарны цахилгаан станц')}</div></section>`+warranties+projects);
 page('contact','Холбоо барих',`<section class="wrap block split">${contact.replace('<h2>','<h1>').replace('</h2>','</h1>')}${media('office','Оффис, агуулах')}</section>`);
 for(const item of catalog)page(item.id,item.name,detail(item));
+
+const purchasePages=forms(office,loan,sales);
+page('cart','Миний сагс',purchasePages.cart);
+page('order','Захиалгын хүсэлт',purchasePages.order);
+page('terms','Гэрээний нөхцөл',purchasePages.terms);

@@ -198,3 +198,28 @@ tfoot{background:var(--blue);font-weight:700}
 }
 
 .headline-price{font:800 27px Manrope;letter-spacing:-.03em}.intro p{max-width:560px}
+.narrow{max-width:760px}
+.narrow h2{margin-block:24px}
+.narrow .back,.narrow>a.link{display:inline-block;margin-block:16px}
+.summary{padding:18px;border:1px solid var(--line);border-radius:18px;margin-block:20px;overflow-wrap:anywhere}
+.summary .row{margin-top:16px;font-size:20px}
+.entry{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;padding-block:16px;border-bottom:1px solid var(--line)}
+.entry:first-child{padding-top:0}
+.entry>div:first-child{flex:1;min-width:145px}
+.counter{display:flex;align-items:center;gap:14px}
+.counter button{background:var(--blue);min-width:36px;border-radius:12px;padding:8px;font-size:14px;font-weight:600}
+.counter button:last-child{background:white;color:#883e1f}
+.methods,.fields{display:grid;gap:15px;margin-bottom:24px}
+.methods a{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:20px;border:1px solid var(--line);border-radius:15px;font-weight:650}
+.methods a:hover{border-color:var(--orange);background:var(--gold)}
+.methods span{color:#915900}
+fieldset{padding:0;border:0;min-width:0;margin:20px 0}
+legend,#answers h3{margin:14px 0;padding:0;font:800 21px Manrope}
+#answers label{display:grid;gap:7px;font-size:14px;font-weight:600;align-content:end}
+#answers :is(input,textarea,select){min-width:0;width:100%;border:1px solid #bacbd8;background:white;border-radius:10px;font-size:16px;font-weight:400;padding:12px}
+#answers textarea{resize:vertical}
+.fields{align-items:end}
+#reviewText{white-space:pre-line;overflow-wrap:anywhere}
+.check{display:flex;gap:12px;align-items:center;margin-block:18px}
+#sales,[role=alert]:not(:empty){display:block;color:#9e3d19;margin-block:18px}
+@media(min-width:650px){.fields,.methods{grid-template-columns:repeat(2,minmax(0,1fr))}}

@@ -43,3 +43,21 @@ test('packages and single products stay on separate pages, without a heater', ()
   assert(cats('products.html').every((c) => c !== 'kits'));
   assert(!existsSync('dist/brick.html'));
 });
+
+test('home and contact pages link each labeled icon to the right destination', () => {
+  const links = [
+    ['https://maps.app.goo.gl/jwbhw7fWxkKEzqot9', 'Газрын зураг нээх'],
+    ['https://www.facebook.com/profile.php?id=61585890045952', 'Фэйсбүүк'],
+    ['https://www.instagram.com/urinsolarenergyllc/', 'Инстаграм'],
+  ];
+  for (const file of ['index.html', 'contact.html']) {
+    const page = readFileSync('dist/' + file, 'utf8');
+    const group = page.match(/<div class="networks">([\s\S]*?)<\/div>/)[1];
+    const anchors = group.matchAll(/<a [^>]*href="([^"]+)"[^>]*>([\s\S]*?)<\/a>/g);
+    const actual = Array.from(anchors, ([, url, content]) => {
+      assert.match(content, /^<svg [^>]*aria-hidden="true"/);
+      return [url, content.split('</svg>')[1]];
+    });
+    assert.deepEqual(actual, links);
+  }
+});

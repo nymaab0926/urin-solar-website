@@ -606,6 +606,9 @@ details .btn {
   display: flex;
   margin-top: 12px;
 }
+.contact {
+  container-type: inline-size;
+}
 .contact .sales {
   display: block;
   font-size: 14px;
@@ -1060,10 +1063,42 @@ legend,
 .networks {
   display: flex;
   flex-wrap: wrap;
-  gap: 18px;
+  gap: 10px;
+  margin-top: 20px;
 }
-.networks a {
+.contact-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 10px 14px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: white;
   color: var(--ink);
+  font-size: 14px;
+  font-weight: 700;
+}
+.contact-link svg {
+  stroke: none;
+  color: #1877f2;
+  width: 24px;
+  height: 24px;
+}
+.contact-link:hover,
+.contact-link:focus-visible {
+  border-color: var(--orange);
+  background: var(--gold);
+}
+@container (max-width: 510px) {
+  .networks .contact-link {
+    flex: 1 0 auto;
+    padding-inline: 8px;
+  }
+  .networks .contact-link:first-child {
+    flex-basis: 100%;
+  }
 }
 .chat {
   position: fixed;

@@ -62,7 +62,18 @@ const address =
   'Нарантуулаас Нохойтой хөшөө рүү явах зам дагуу, замын урд талд «LONGi ДЭМ ДЭМЭНДЭЭ ТӨМӨР ХИЙЦ» хаягтай хашаа.';
 const schedule = 'Даваа–Баасан 09:00–18:00, Бямба–Ням 10:00–17:00.';
 const map = 'https://maps.app.goo.gl/jwbhw7fWxkKEzqot9';
-const office = `<p>${address}</p><p>${schedule}</p><a class="link" href="${map}" target="_blank" rel="noopener">Газрын зураг нээх ↗</a>`;
+const officeInfo = `<p>${address}</p><p>${schedule}</p>`;
+const mapIcon = `<svg viewBox="0 0 24 24" aria-hidden="true" stroke="none">
+  <path fill="#4285f4" d="M12 1a8 8 0 0 0-8 8c0 3 1.5 5.2 3.5 7.6L18.6 4.5A8 8 0 0 0 12 1Z"/>
+  <path fill="#ea4335" d="M5.7 4.1A8 8 0 0 1 12 1c1.7 0 3.1.5 4.3 1.3L10 9.7Z"/>
+  <path fill="#fbbc04" d="m4.4 11.6 5.8-6.8 3.2 5.3-5.9 6.5a15 15 0 0 1-3.1-5Z"/>
+  <path fill="#34a853" d="M18.5 4.3A8 8 0 0 1 20 9c0 5.5-5.8 8.6-7.1 13.2-.3 1-1.5 1-1.8 0-.6-2-2-3.8-3.6-5.6Z"/>
+  <circle cx="12" cy="9" r="3.1" fill="white"/>
+</svg>`;
+const contactLink = (url, symbol, label) =>
+  `<a class="contact-link" href="${url}" target="_blank" rel="noopener">${symbol}${label}</a>`;
+const mapLink = contactLink(map, mapIcon, 'Газрын зураг нээх');
+const office = officeInfo + mapLink;
 const loan =
   'Хаан банк болон Төрийн банкны ногоон зээлээр авах боломжтой. Банк зээлийн хүсэлтийг хянасны дараа Урин Солар нэхэмжлэх гаргана.';
 const install =
@@ -82,6 +93,15 @@ const instagram = 'https://www.instagram.com/urinsolarenergyllc/';
 const messenger = 'https://m.me/61585890045952';
 const fbIcon =
   '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke="none" d="M22 12a10 10 0 1 0-11.7 9.86v-7H7.8V12h2.5V9.8c0-2.5 1.5-4 3.8-4 1 0 2.2.2 2.2.2v2.5H15c-1.3 0-1.6.7-1.6 1.6V12h2.8l-.5 2.86h-2.3v7A10 10 0 0 0 22 12Z"/></svg>';
+const instagramIcon = `<svg viewBox="0 0 24 24" aria-hidden="true">
+  <defs><radialGradient id="instagram" cx="15%" cy="100%" r="115%">
+    <stop stop-color="#ffcf55"/><stop offset=".45" stop-color="#fc344f"/>
+    <stop offset=".75" stop-color="#cf1d99"/><stop offset="1" stop-color="#5a4ce3"/>
+  </radialGradient></defs>
+  <rect x="1" y="1" width="22" height="22" rx="6" fill="url(#instagram)" stroke="none"/>
+  <g stroke="white"><rect x="5" y="5" width="14" height="14" rx="4"/><circle cx="12" cy="12" r="3.4"/></g>
+  <circle cx="16.4" cy="7.7" r="1" fill="white" stroke="none"/>
+</svg>`;
 const chat = `<a class="chat" href="${messenger}" target="_blank" rel="noopener" aria-label="Мессенжерээр бичих" title="Мессенжерээр бичих"><svg viewBox="0 0 24 24" aria-hidden="true"><path stroke="none" fill="white" fill-rule="evenodd" d="M12 2C6 2 2 6 2 11.6c0 3 1.1 5.2 3.2 7V22l3.6-1.8c1 .4 2 .6 3.2.6 6 0 10-4 10-9.2C22 6 18 2 12 2ZM5.8 15l4.8-5.8 3.3 2.5 4.5-2.5-4.8 5.6-3.3-2.5z"/></svg></a>`;
 const header = `<div class="top"><div class="wrap"><div>${icon('phone')}${sales('9001-5535')}</div><a href="/how.html#loan">${icon('leaf')}Ногоон зээлээр авах боломжтой</a><a class="social" aria-label="Фэйсбүүк" href="${facebook}" target="_blank" rel="noopener">${fbIcon}<span>Фэйсбүүк</span></a></div></div>
 <header><div class="wrap"><button id="menu" aria-label="Цэс" aria-controls="nav" aria-expanded="false">${icon('menu')}</button>
@@ -118,7 +138,8 @@ const steps = `<ol class="steps">${[
   .map(([h, p], i) => `<li><b>0${i + 1}</b><h3>${h}</h3><p>${p}</p></li>`)
   .join('')}</ol>`;
 const about = `<div><h2>Яагаад Урин Солар гэж?</h2><p>${brand} нь ${distributor}</p><p>Бид төвийн сүлжээнээс бүрэн бие даасан системийг илүүд үздэг. Төсөвтөө тохируулан төвийн цахилгаантай хослуулж болно.</p><p>${panelWarranty} ${deviceWarranty}</p>${consult}</div>`;
-const contact = `<div class="contact"><h2>Холбоо барих</h2><h3>Борлуулалт</h3>${sales('9001-5535')}${sales('9001-5515')}<h3>Оффис, агуулах</h3>${phone('9511-6587')} · ${phone('9522-0966')}${office}<p class="networks"><a href="${facebook}" target="_blank" rel="noopener">Фэйсбүүк ↗</a><a href="${instagram}" target="_blank" rel="noopener">Инстаграм ↗</a></p></div>`;
+const contact = `<div class="contact"><h2>Холбоо барих</h2><h3>Борлуулалт</h3>${sales('9001-5535')}${sales('9001-5515')}<h3>Оффис, агуулах</h3>${phone('9511-6587')} · ${phone('9522-0966')}${officeInfo}
+ <div class="networks">${mapLink}${contactLink(facebook, fbIcon, 'Фэйсбүүк')}${contactLink(instagram, instagramIcon, 'Инстаграм')}</div></div>`;
 const projects = `<section class="wrap block"><h2>Хийсэн ажлууд</h2><div class="projects">${Array.from({ length: 6 }, (_, i) => media('projects-' + (i + 1), 'Суурилуулалтын зураг ' + (i + 1))).join('')}</div></section>`;
 const faq = `<section class="tint"><div class="wrap block split"><h2>Түгээмэл асуулт</h2><div>${[
   ['Үнэд угсралт орсон уу?', install + ' ' + guide],

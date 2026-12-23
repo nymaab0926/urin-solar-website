@@ -16,7 +16,23 @@ export const installation = {
 };
 export const panelWarranty =
   'LONGi хавтангийн бүтээгдэхүүний баталгаа 15 жил, чадлын баталгаа 30 жил.';
-export const sungrowWarranty = 'SUNGROW инвертерийн баталгаа 5 жил, батерейн баталгаа 10 жил.';
+// Урин Соларын өгдөг баталгаа (2026-12-23). DEYE инвертерийн хугацаа тодорхойгүй тул бичээгүй.
+const inverterYears = { SUNGROW: 5, SOLIS: 5, URAYZERO: 3 };
+const batteryYears = { SUNGROW: 5, Dyness: 5, URAYZERO: 3 };
+export const batteryWarranty = (item) => {
+  const maker = Object.keys(batteryYears).find((name) => item.name.startsWith(name));
+  return maker ? `${maker} батерейн баталгаа ${batteryYears[maker]} жил.` : '';
+};
+export const kitWarranty = (kit) =>
+  [
+    inverterYears[kit.brand] &&
+      `${kit.brand} инвертерийн баталгаа ${inverterYears[kit.brand]} жил.`,
+    batteryWarranty(kit.battery),
+  ]
+    .filter(Boolean)
+    .join(' ');
+export const deviceWarranty =
+  'SUNGROW инвертер, батерейн баталгаа 5 жил. SOLIS инвертер, Dyness батерейн баталгаа 5 жил. URAYZERO инвертер, батерейн баталгаа 3 жил.';
 function product(id, category, name, price, image, description = '') {
   return { id, category, name, price, image, description };
 }

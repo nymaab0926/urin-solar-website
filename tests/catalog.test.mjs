@@ -1,6 +1,14 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { catalog, packages, products, unitPrice, money } from '../src/catalog.mjs';
+import {
+  catalog,
+  packages,
+  products,
+  unitPrice,
+  money,
+  kitWarranty,
+  batteryWarranty,
+} from '../src/catalog.mjs';
 
 test('15 packages match their published totals and panel counts', () => {
   assert.equal(packages.length, 15);
@@ -30,4 +38,26 @@ test('panel price tiers and missing prices', () => {
     [400000, 400000, 380000, 380000, 350000],
   );
   assert.equal(money(products.at(-1).price), 'Үнийг лавлана уу');
+});
+test('warranty follows the inverter and battery makers', () => {
+  const text = (id) => kitWarranty(packages.find((p) => p.id === id));
+  assert.equal(
+    text('sungrow-12'),
+    'SUNGROW инвертерийн баталгаа 5 жил. SUNGROW батерейн баталгаа 5 жил.',
+  );
+  assert.equal(
+    text('urayzero-6-2'),
+    'URAYZERO инвертерийн баталгаа 3 жил. Dyness батерейн баталгаа 5 жил.',
+  );
+  assert.equal(
+    text('urayzero-12-ip65'),
+    'URAYZERO инвертерийн баталгаа 3 жил. URAYZERO батерейн баталгаа 3 жил.',
+  );
+  assert.equal(
+    text('solis-60'),
+    'SOLIS инвертерийн баталгаа 5 жил. Dyness батерейн баталгаа 5 жил.',
+  );
+  assert.equal(text('deye-15'), 'Dyness батерейн баталгаа 5 жил.');
+  for (const p of products.filter((p) => p.category === 'batteries'))
+    assert(batteryWarranty(p), p.id);
 });

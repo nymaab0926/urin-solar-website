@@ -7,7 +7,9 @@ import {
   categories,
   installation,
   panelWarranty,
-  sungrowWarranty,
+  batteryWarranty,
+  kitWarranty,
+  deviceWarranty,
   panelTiers,
   money,
   missing,
@@ -96,7 +98,7 @@ ${media('hero', 'Нарны цахилгаан станц', true)}</div></sectio
 const warranties = `<div class="warranties wrap">${[
   ['sun', '30 жил', 'LONGi хавтангийн чадал'],
   ['shield', '15 жил', 'LONGi хавтангийн баталгаа'],
-  ['battery', '10 жил', 'SUNGROW батерей'],
+  ['battery', '5 жил', 'SUNGROW, Dyness батерей'],
   ['bolt', '6.2–125 кВт', 'Иж бүрдэл багц'],
 ]
   .map(([i, n, s]) => `<div>${icon(i)}<span><b>${n}</b><small>${s}</small></span></div>`)
@@ -115,7 +117,7 @@ const steps = `<ol class="steps">${[
 ]
   .map(([h, p], i) => `<li><b>0${i + 1}</b><h3>${h}</h3><p>${p}</p></li>`)
   .join('')}</ol>`;
-const about = `<div><h2>Яагаад Урин Солар гэж?</h2><p>${brand} нь ${distributor}</p><p>Бид төвийн сүлжээнээс бүрэн бие даасан системийг илүүд үздэг. Төсөвтөө тохируулан төвийн цахилгаантай хослуулж болно.</p><p>${panelWarranty} ${sungrowWarranty}</p>${consult}</div>`;
+const about = `<div><h2>Яагаад Урин Солар гэж?</h2><p>${brand} нь ${distributor}</p><p>Бид төвийн сүлжээнээс бүрэн бие даасан системийг илүүд үздэг. Төсөвтөө тохируулан төвийн цахилгаантай хослуулж болно.</p><p>${panelWarranty} ${deviceWarranty}</p>${consult}</div>`;
 const contact = `<div class="contact"><h2>Холбоо барих</h2><h3>Борлуулалт</h3>${sales('9001-5535')}${sales('9001-5515')}<h3>Оффис, агуулах</h3>${phone('9511-6587')} · ${phone('9522-0966')}${office}<p class="networks"><a href="${facebook}" target="_blank" rel="noopener">Фэйсбүүк ↗</a><a href="${instagram}" target="_blank" rel="noopener">Инстаграм ↗</a></p></div>`;
 const projects = `<section class="wrap block"><h2>Хийсэн ажлууд</h2><div class="projects">${Array.from({ length: 6 }, (_, i) => media('projects-' + (i + 1), 'Суурилуулалтын зураг ' + (i + 1))).join('')}</div></section>`;
 const faq = `<section class="tint"><div class="wrap block split"><h2>Түгээмэл асуулт</h2><div>${[
@@ -126,7 +128,7 @@ const faq = `<section class="tint"><div class="wrap block split"><h2>Түгээ�
     'Нэг зэрэг ажиллах тоног төхөөрөмж болон халаалтын чадлаа тодорхойлоод зөвлөгөө аваарай. Инвертерийн чадал нийт ачааллаас бага байж болохгүй. ' +
       consult,
   ],
-  ['Баталгаа хэд вэ?', panelWarranty + ' ' + sungrowWarranty],
+  ['Баталгаа хэд вэ?', panelWarranty + ' ' + deviceWarranty],
   ['Бараагаа хаанаас авах вэ?', 'Оффис, агуулахаас авна. ' + office],
 ]
   .map(([q, a]) => `<details><summary>${q}</summary><div>${a}</div></details>`)
@@ -190,14 +192,14 @@ function detail(p) {
     : `<p>${missing}</p>${p.id === 'brick' ? `Захиалга авах утас<br>${phone('8901-4517')} · ${phone('8975-9933')}` : consult}`;
   const breakdown = kit
     ? `<section class="block"><h2>Багцын бүрэлдэхүүн</h2><div class="table"><table><thead><tr><th>Бүтээгдэхүүн</th><th>Тоо</th><th>Нэгж үнэ</th><th>Дүн</th></tr></thead><tbody>${p.components.map((l) => `<tr data-kind="${l.item.category}"><th>${l.item.name}</th><td>${l.qty}</td><td>${money(l.price)}</td><td>${money(l.qty * l.price)}</td></tr>`).join('')}</tbody><tfoot><tr><th colspan="3">Нэг багцын үнэ</th><td id="basePrice">${money(p.price)}</td></tr></tfoot></table></div>
- <p>${panelWarranty} ${p.brand === 'SUNGROW' ? sungrowWarranty : ''}</p>
+ <p>${panelWarranty} ${kitWarranty(p)}</p>
  <p>${install} ${installation[p.kw] ? `Улаанбаатар дахь угсралтын баримжаа үнэ <b>${installation[p.kw]}</b>.` : 'Улаанбаатар дахь угсралтын үнийг лавлана уу.'} Орон нутагт үнийг суурилуулагчтай шууд тохирно.</p></section>`
     : '';
   return `<div class="wrap block"><a class="link back" href="/${kit ? 'packages' : 'products'}.html">← ${kit ? 'Багцууд' : 'Бүтээгдэхүүн'}</a>
  <div class="split detail"><div><div class="gallery">${images.map((i, n) => `<div ${n ? 'hidden' : ''}>${media(i.image, i.name, !n)}</div>`).join('')}</div>
  ${kit ? `<div class="thumbs">${images.map((i, n) => `<button aria-label="${i.name}" data-thumb="${n}" aria-pressed="${!n}">${media(i.image, i.name)}</button>`).join('')}</div>` : ''}</div>
  <div><h1>${p.name}</h1>${p.price ? `<strong class="headline-price">${money(p.price)}</strong>` : ''}${info}${extra}
- ${kit ? `<div class="warning"><b>Үнэд угсралт ороогүй</b><br>${installation[p.kw] ? 'Улаанбаатар · ' + installation[p.kw] : 'Угсралтын үнийг лавлана уу'}</div>` : p.category === 'panels' ? `<p>${panelWarranty}</p>` : ''}
+ ${kit ? `<div class="warning"><b>Үнэд угсралт ороогүй</b><br>${installation[p.kw] ? 'Улаанбаатар · ' + installation[p.kw] : 'Угсралтын үнийг лавлана уу'}</div>` : p.category === 'panels' ? `<p>${panelWarranty}</p>` : p.category === 'batteries' ? `<p>${batteryWarranty(p)}</p>` : ''}
  ${purchase}</div></div>${breakdown}${specTables(images)}</div>`;
 }
 function page(slug, title, body) {

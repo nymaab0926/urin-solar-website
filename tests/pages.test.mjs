@@ -33,3 +33,13 @@ test('all pages have Mongolian metadata, usable links, correct sales hours and v
   assert.equal(titles.size, pages.length);
   assert.equal(descriptions.size, pages.length);
 });
+
+test('packages and single products stay on separate pages, without a heater', () => {
+  const cats = (file) =>
+    [...readFileSync('dist/' + file, 'utf8').matchAll(/data-cat="(\w+)"/g)].map((m) => m[1]);
+  assert.equal(cats('packages.html').length, 15);
+  assert(cats('packages.html').every((c) => c === 'kits'));
+  assert.equal(cats('products.html').length, catalog.length - 15);
+  assert(cats('products.html').every((c) => c !== 'kits'));
+  assert(!existsSync('dist/brick.html'));
+});

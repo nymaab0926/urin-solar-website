@@ -189,7 +189,7 @@ function detail(p) {
       }
  <label>Тоо ширхэг<input id="quantity" type="number" value="1" min="1" step="1" required></label>
  <div class="row"><strong id="linePrice">${money(p.price)}</strong><button class="btn">Захиалах ${icon('arrow')}</button></div></form>`
-    : `<p>${missing}</p>${p.id === 'brick' ? `Захиалга авах утас<br>${phone('8901-4517')} · ${phone('8975-9933')}` : consult}`;
+    : `<p>${missing}</p>${consult}`;
   const breakdown = kit
     ? `<section class="block"><h2>Багцын бүрэлдэхүүн</h2><div class="table"><table><thead><tr><th>Бүтээгдэхүүн</th><th>Тоо</th><th>Нэгж үнэ</th><th>Дүн</th></tr></thead><tbody>${p.components.map((l) => `<tr data-kind="${l.item.category}"><th>${l.item.name}</th><td>${l.qty}</td><td>${money(l.price)}</td><td>${money(l.qty * l.price)}</td></tr>`).join('')}</tbody><tfoot><tr><th colspan="3">Нэг багцын үнэ</th><td id="basePrice">${money(p.price)}</td></tr></tfoot></table></div>
  <p>${panelWarranty} ${kitWarranty(p)}</p>

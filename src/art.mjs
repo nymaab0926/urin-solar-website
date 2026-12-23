@@ -47,7 +47,6 @@ const scene = `
  <g fill="#fff"><path d="M159 69l4 15 15 4-15 4-4 15-4-15-15-4 15-4zM616 113l3 11 11 3-11 3-3 11-3-11-11-3 11-3z"/></g>`;
 const house = `<path d="M20 220l109-109 109 109v58H20" fill="#bed4e0"/><circle cx="212" cy="80" r="38" fill="#f5ba4a"/><path d="M1 222l128-124 126 124" stroke="#526778" stroke-width="16" fill="none"/><rect x="90" y="204" width="60" height="74" fill="#f5fafc"/><path d="M19 157L96 78h106l-75 79z" fill="url(#glass)" stroke="#8195a6" stroke-width="5"/><path d="M56 157l77-79M94 157l77-79M58 119h105" stroke="#b3cbd6" stroke-width="2"/>`;
 const mount = `<path d="M44 255L197 62V255M65 225h165M26 271h198" fill="none" stroke="#5a7281" stroke-width="14"/><path d="M40 251L193 58V251M65 221h165M26 267h198" fill="none" stroke="#c7d4da" stroke-width="10"/>`;
-const heater = `<rect x="10" y="60" width="238" height="175" rx="16" fill="url(#case)" stroke="#acc1ce"/><path d="M40 80v126M65 80v126M90 80v126M115 80v126M140 80v126M165 80v126M190 80v126" stroke="#becdd6" stroke-width="10"/><circle cx="220" cy="104" r="10" fill="#e99c30"/>`;
 export function illustration(stem) {
   const main = stem === 'hero';
   const drawing = main
@@ -60,8 +59,6 @@ export function illustration(stem) {
           ? `<g transform="translate(70 12) skewX(-5) scale(.61)">${panel}</g>`
           : stem.startsWith('mount')
             ? mount
-            : stem.startsWith('heat')
-              ? heater
-              : house;
+            : house;
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${main ? '720 516' : '260 310'}">${defs}${main ? '' : '<ellipse cx="130" cy="282" rx="106" ry="10" opacity=".22" fill="#213747" filter="url(#shadow)"/>'}${drawing}</svg>`;
 }

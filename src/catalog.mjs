@@ -6,7 +6,6 @@ export const categories = {
   batteries: 'Батерей',
   control: 'Батерейн удирдлага',
   mounts: 'Тулгуур',
-  heat: 'Халаалт',
 };
 export const installation = {
   6.2: '2–2.5 сая₮',
@@ -101,14 +100,6 @@ export const products = [
   control200,
   control100,
   mount,
-  product(
-    'brick',
-    'heat',
-    'Тоосгон халаагуур',
-    null,
-    'heater-brick',
-    'Дулаан хуримтлуулдаг магнезит тоосгон халаагуур. Чадал 0.8–3.2 кВт.',
-  ),
 ];
 export const panelTiers = [
   [1, 400000],

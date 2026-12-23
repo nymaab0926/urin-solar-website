@@ -19,7 +19,7 @@ test('battery variants, merged panel tiers and invalid options', () => {
   assert.equal(summary([{ ...item, without: true }]).total, 6568600);
   assert.throws(() => summary([{ ...item, without: true, extra: 1 }]));
   assert.throws(() => summary([{ ...item, id: 'sungrow-12', without: true }]));
-  assert.throws(() => summary([{ ...item, id: 'brick' }]));
+  assert.throws(() => summary([{ ...item, id: 'unknown' }]));
   const panel = { ...item, id: 'longi-650w' };
   assert.equal(summary([panel, { ...panel, qty: 34 }]).total, 35 * 380000);
   assert.equal(summary([{ ...panel, qty: 350 }]).total, 350 * 350000);

@@ -7,7 +7,7 @@
 - `src/catalog.mjs` нь 2026-12-15-ны жагсаалтын 15 багц, дан бараа, нэгж үнэ, тоо ширхэг, суурилуулалтын баримжаа үнийг агуулна. Нэмэлт батерейг тухайн багцын нэгж үнээр, багц тус бүрд сонгосон тоогоор тооцно.
 - `public/images/logo.png` нь өгсөн логог сайтын өнгөнд тохируулсан хувилбар. Эх зураг байхгүй үед нэртэй дүрслэл харуулна. Дараах нэрээр JPEG оруулаад дахин build хийхэд WebP хувилбарууд үүснэ.
   - `hero.jpg`, `office.jpg`, `projects-1.jpg` … `projects-6.jpg`
-  - `longi-650w.jpg`, `mount-tianhou.jpg`, `heater-brick.jpg`, `heating-2.jpg`
+  - `longi-650w.jpg`, `mount-tianhou.jpg`
   - `inverter-urayzero.jpg`, `inverter-sungrow.jpg`, `inverter-solis.jpg`, `inverter-deye.jpg`
   - `battery-dyness-5kwh.jpg`, `battery-dyness-16kwh.jpg`, `battery-dyness-14-3kwh.jpg`, `battery-dyness-140kwh.jpg`, `battery-urayzero-16kwh.jpg`, `battery-sungrow-16kwh.jpg`
   - `sbdu100.jpg`, `sbdu200.jpg`

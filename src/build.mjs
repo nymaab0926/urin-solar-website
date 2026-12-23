@@ -29,10 +29,18 @@ else
     'dist/images/logo.svg',
     '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 146 54"><rect width="146" height="54" rx="8" fill="#FFF4DF"/><text x="73" y="33" text-anchor="middle" fill="#13212B" font-size="16">Урин Солар</text></svg>',
   );
+const projectPhotos = [
+  ['projects-1', 'Монгол гэрт суурилуулсан батерей, инвертер'],
+  ['projects-2', 'Хананд бэхэлсэн инвертер, шалан дээрх батерей'],
+  ['projects-3', 'Нарны хавтан бэхэлж буй угсрагч'],
+  ['projects-4', 'Монгол гэрийн дэргэд суурилуулсан нарны хавтангууд'],
+  ['projects-5', 'Зүлгэн талбайд төмөр тулгуур дээр угсарсан нарны хавтангууд'],
+  ['projects-6', 'Байшингийн налуу дээвэрт суурилуулсан нарны хавтангууд'],
+];
 const media = await prepareImages([
   'hero',
   'office',
-  ...Array.from({ length: 6 }, (_, i) => 'projects-' + (i + 1)),
+  ...projectPhotos.map(([name]) => name),
   ...products.map((p) => p.image),
   ...packages.flatMap((p) => p.components.map((c) => c.item.image)),
 ]);
@@ -140,7 +148,7 @@ const steps = `<ol class="steps">${[
 const about = `<div><h2>Яагаад Урин Солар гэж?</h2><p>${brand} нь ${distributor}</p><p>Бид төвийн сүлжээнээс бүрэн бие даасан системийг илүүд үздэг. Төсөвтөө тохируулан төвийн цахилгаантай хослуулж болно.</p><p>${panelWarranty} ${deviceWarranty}</p>${consult}</div>`;
 const contact = `<div class="contact"><h2>Холбоо барих</h2><h3>Борлуулалт</h3>${sales('9001-5535')}${sales('9001-5515')}<h3>Оффис, агуулах</h3>${phone('9511-6587')} · ${phone('9522-0966')}${officeInfo}
  <div class="networks">${mapLink}${contactLink(facebook, fbIcon, 'Фэйсбүүк')}${contactLink(instagram, instagramIcon, 'Инстаграм')}</div></div>`;
-const projects = `<section class="wrap block"><h2>Хийсэн ажлууд</h2><div class="projects">${Array.from({ length: 6 }, (_, i) => media('projects-' + (i + 1), 'Суурилуулалтын зураг ' + (i + 1))).join('')}</div></section>`;
+const projects = `<section class="wrap block"><h2>Хийсэн ажлууд</h2><div class="projects">${projectPhotos.map(([name, label]) => media(name, label)).join('')}</div></section>`;
 const faq = `<section class="tint"><div class="wrap block split"><h2>Түгээмэл асуулт</h2><div>${[
   ['Үнэд угсралт орсон уу?', install + ' ' + guide],
   ['Зээлээр авч болох уу?', loan],

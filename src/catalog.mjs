@@ -1,4 +1,4 @@
-export const missing = '[ОРУУЛНА]';
+export const missing = 'Үнийг лавлана уу';
 export const money = (value) => (value == null ? missing : value.toLocaleString('en-US') + '₮');
 export const categories = {
   kits: 'Иж бүрдэл багц',
@@ -55,7 +55,8 @@ const high5 = product(
   'batteries',
   'Dyness 5 кВт·ц · Өндөр хүчдэл',
   2931400,
-  'battery-dyness-5kwh',
+  'battery-dyness-stack100',
+  'Дангаар ажиллахгүй. Дор хаяж 3 модулийг SBDU100 удирдлагатай хамт холбоно.',
 );
 const high14 = product(
   'dyness-hv-14',
@@ -63,6 +64,7 @@ const high14 = product(
   'Dyness 14.3 кВт·ц · Өндөр хүчдэл',
   6019620,
   'battery-dyness-14-3kwh',
+  'Дангаар ажиллахгүй. Дор хаяж 3 модулийг SBDU200 удирдлагатай хамт холбоно.',
 );
 const control100 = product('sbdu100', 'control', 'Dyness SBDU100', 2757160, 'sbdu100');
 const control200 = product('sbdu200', 'control', 'Dyness SBDU200', 3323440, 'sbdu200');
@@ -74,7 +76,8 @@ export const products = [
     'batteries',
     'Dyness 16 кВт·ц · Өндөр хүчдэл',
     6596880,
-    'battery-dyness-16kwh',
+    'battery-dyness-stack314',
+    'Дангаар ажиллахгүй. Дор хаяж 3 модулийг SBDU200 удирдлагатай хамт холбоно.',
   ),
   high14,
   high5,
@@ -90,7 +93,6 @@ export const products = [
     'heater-brick',
     'Дулаан хуримтлуулдаг магнезит тоосгон халаагуур. Чадал 0.8–3.2 кВт.',
   ),
-  product('heating-2', 'heat', 'Халаалтын хоёр дахь шийдэл ' + missing, null, 'heating-2'),
 ];
 export const panelTiers = [
   [1, 400000],
@@ -124,6 +126,19 @@ const dyness140 = product(
 const pack5 = { ...high5, name: 'Dyness 5 кВт·ц' };
 const deye5 = { ...low5, name: 'Dyness 5 кВт·ц' };
 const control = { ...control100, name: 'Dyness SBDU' };
+// SOLIS-ийн цуврал бүр өөр биетэй тул чадлаар нь зураг сонгоно. 16 кВт-ын загвар тодорхойгүй.
+const solisImages = {
+  15: 'lv',
+  18: 'lv',
+  20: '20k',
+  30: '30-60k',
+  40: '30-60k',
+  50: '30-60k',
+  60: '30-60k',
+  125: '125k',
+};
+const inverterImage = (stem, kw) =>
+  stem === 'solis' && solisImages[kw] ? 'inverter-solis-' + solisImages[kw] : 'inverter-' + stem;
 function kit(brand, kw, price, inverterPrice, count, parts, variant = '', description = '') {
   const phase = kw <= 12 ? 1 : 3;
   const voltage = phase === 1 ? 220 : 380;
@@ -136,7 +151,7 @@ function kit(brand, kw, price, inverterPrice, count, parts, variant = '', descri
     'inverter',
     label + (hybrid ? ' · 1 фазын хосолсон инвертер' : ' инвертер'),
     inverterPrice,
-    'inverter-' + stem,
+    inverterImage(stem, kw),
   );
   const components = [
     line(inverter),
@@ -177,7 +192,7 @@ export const packages = [
     16,
     [line(uray(5927400))],
     'IP65',
-    'Гадаа суурилуулах зориулалттай. Тоос, уснаас хамгаалагдсан.',
+    'IP65 зэргийн тоос, усны хамгаалалттай. Нар, бороо, цас шууд тусахгүй газар суурилуулна.',
   ),
   kit('SUNGROW', 12, 23518250, 6322050, 16, [line(sungrow)]),
   kit('SOLIS', 15, 28085300, 8773340, 20, [line({ ...low16, name: 'Dyness 16 кВт·ц' })]),

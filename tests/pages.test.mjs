@@ -17,6 +17,7 @@ test('all pages have Mongolian metadata, usable links, correct sales hours and v
     assert.match(description, /[А-Яа-я]/);
     titles.add(title);
     descriptions.add(description);
+    assert.doesNotMatch(page, /\[ОРУУЛНА\]/);
     assert.doesNotMatch(page, /хүргэлт|тээвэр|qpay|ebarimt/i);
     assert.match(
       page,

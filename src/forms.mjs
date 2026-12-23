@@ -28,8 +28,8 @@ export function forms(office, loan, sales) {
  <label>Тайлбар<textarea rows="3" name="notes" maxlength="1000"></textarea></label>
  </fieldset>
  <div id="review" hidden><h2>Гэрээний хүсэлтийн хураангуй</h2><p id="reviewText"></p>
- <a href="/terms.html" class="link" target="_blank" rel="noopener">Гэрээний нөхцөл [ОРУУЛНА] ↗</a>
- <label class="check"><input type="checkbox" name="consent">Гэрээний нөхцөлийг зөвшөөрч байна</label>
+ <a href="/terms.html" class="link" target="_blank" rel="noopener">Гэрээ байгуулах тухай ↗</a>
+ <label class="check"><input type="checkbox" name="consent">Гэрээ байгуулах хүсэлт илгээхийг зөвшөөрч байна</label>
  <button type="button" class="link" id="edit">Мэдээлэл засах</button></div>
  <div id="summary"></div>
  <div role="alert" id="error"></div>
@@ -40,6 +40,6 @@ export function forms(office, loan, sales) {
     cart,
     order,
     terms:
-      '<section class="wrap block narrow"><h1>Гэрээний нөхцөл [ОРУУЛНА]</h1><p>Гэрээг оффис дээр байгуулна.</p></section>',
+      '<section class="wrap block narrow"><h1>Гэрээ байгуулах тухай</h1><p>Гэрээний нөхцөлтэй оффис дээр танилцаж, гарын үсэг зурна. Сайтаас илгээсэн хүсэлт нь гэрээ биш.</p></section>',
   };
 }

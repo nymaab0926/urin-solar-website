@@ -13,13 +13,13 @@ const description = {
   order:
     'Сонгосон шийдэлдээ тохируулан гэрээ, ногоон зээл, үнийн санал эсвэл зөвлөгөө авах хүсэлтээ илгээнэ үү.',
   cart: 'Сонгосон багц, нэмэлт батерей, бүтээгдэхүүний тоо ширхэг, нийт үнийг шалгана уу.',
-  terms: 'Урин Солар Энержи ХХК-ийн гэрээний нөхцөл [ОРУУЛНА].',
+  terms: 'Урин Солар Энержи ХХК-тай гэрээ байгуулах тухай мэдээлэл.',
 };
 export function meta(slug, title, hasLogo) {
   const product = findItem(slug);
   const text =
     description[slug] ||
-    `${title}. ${product.price ? money(product.price) : 'Үнэ [ОРУУЛНА]'}. ${product.category === 'kits' ? product.voltage + ' В, ' + product.phase + ' фаз. Үнэд угсралт ороогүй.' : product.description || categories[product.category]}`;
+    `${title}. ${product.price ? money(product.price) : 'Үнийг лавлана уу'}. ${product.category === 'kits' ? product.voltage + ' В, ' + product.phase + ' фаз. Үнэд угсралт ороогүй.' : product.description || categories[product.category]}`;
   return `<title>${title} — Урин Солар</title>
   <meta name="description" content="${text}">
   <meta name="keywords" content="нарны цахилгаан станц, нарны хавтан, LONGi, Dyness батерей, сэргээгдэх эрчим хүч, ногоон зээл">

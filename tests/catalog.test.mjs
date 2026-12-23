@@ -29,5 +29,5 @@ test('panel price tiers and missing prices', () => {
     [1, 34, 35, 349, 350].map((q) => unitPrice(products[0], q)),
     [400000, 400000, 380000, 380000, 350000],
   );
-  assert.equal(money(products.at(-1).price), '[ОРУУЛНА]');
+  assert.equal(money(products.at(-1).price), 'Үнийг лавлана уу');
 });

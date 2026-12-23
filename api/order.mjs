@@ -41,7 +41,7 @@ export default async function handler(req, res) {
     data.place,
     data.method !== 'advice' && data.address,
     data.method === 'loan' && data.bank,
-    data.method === 'online' && 'Онлайн гэрээний хүсэлт · Нөхцөл зөвшөөрсөн · Гарын үсэг зураагүй',
+    data.method === 'online' && 'Онлайн гэрээний хүсэлт · Гарын үсэг зураагүй',
     'Төвийн цахилгаантай хослуулах: ' + data.grid,
     'Шөнийн эх үүсвэр: ' + data.night,
     'Цахилгаан халаалт: ' + (data.heat === 'Тийм' ? data.heating + ' кВт' : 'Үгүй'),

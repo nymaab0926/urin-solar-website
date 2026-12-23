@@ -14,6 +14,7 @@ import {
 } from './catalog.mjs';
 import { prepareImages } from './images.mjs';
 import { meta } from './meta.mjs';
+import { specs } from './specs.mjs';
 
 rmSync('dist', { recursive: true, force: true });
 mkdirSync('dist/images', { recursive: true });
@@ -156,6 +157,16 @@ function listing(items, mode) {
  ${mode === 'home' ? '<div class="pills"><a class="active" href="/packages.html">Бүх багц</a><a href="/packages.html?phase=220">220 В · 1 фаз</a><a href="/packages.html?phase=380">380 В · 3 фаз</a><a href="/products.html">Бүтээгдэхүүн</a></div>' : `<div class="pills">${pills.map(([k, n]) => `<button data-filter="${k}" aria-pressed="${k === 'all'}">${n}</button>`).join('')}</div>`}
  <div class="grid">${items.map(card).join('')}</div><p id="empty" hidden>Тохирох бараа олдсонгүй. <button class="link" id="reset">Бүгдийг харах</button></p></section>`;
 }
+function specTables(items) {
+  const known = items.filter((item) => specs[item.id]?.confirmed);
+  if (!known.length) return '';
+  return `<section class="block specs"><h2>Техникийн үзүүлэлт</h2>${known
+    .map((item, n) => {
+      const { model, rows } = specs[item.id];
+      return `<details ${n ? '' : 'open'}><summary>${item.name}</summary><div class="table"><table><tbody>${[['Загвар', model], ...rows].map(([k, v]) => `<tr><th>${k}</th><td>${v}</td></tr>`).join('')}</tbody></table></div></details>`;
+    })
+    .join('')}<small>Үзүүлэлтийг үйлдвэрлэгчийн каталогоос авав. Үйлдвэрлэгч өөрчлөх боломжтой.</small></section>`;
+}
 function detail(p) {
   const kit = p.category === 'kits';
   const images = kit ? p.components.map((l) => l.item) : [p];
@@ -180,14 +191,14 @@ function detail(p) {
   const breakdown = kit
     ? `<section class="block"><h2>Багцын бүрэлдэхүүн</h2><div class="table"><table><thead><tr><th>Бүтээгдэхүүн</th><th>Тоо</th><th>Нэгж үнэ</th><th>Дүн</th></tr></thead><tbody>${p.components.map((l) => `<tr data-kind="${l.item.category}"><th>${l.item.name}</th><td>${l.qty}</td><td>${money(l.price)}</td><td>${money(l.qty * l.price)}</td></tr>`).join('')}</tbody><tfoot><tr><th colspan="3">Нэг багцын үнэ</th><td id="basePrice">${money(p.price)}</td></tr></tfoot></table></div>
  <p>${panelWarranty} ${p.brand === 'SUNGROW' ? sungrowWarranty : ''}</p>
- <p>${install} Улаанбаатар дахь угсралтын баримжаа үнэ <b>${installation[p.kw] || missing}</b>. Орон нутагт үнийг суурилуулагчтай шууд тохирно.</p></section>`
+ <p>${install} ${installation[p.kw] ? `Улаанбаатар дахь угсралтын баримжаа үнэ <b>${installation[p.kw]}</b>.` : 'Улаанбаатар дахь угсралтын үнийг лавлана уу.'} Орон нутагт үнийг суурилуулагчтай шууд тохирно.</p></section>`
     : '';
   return `<div class="wrap block"><a class="link back" href="/${kit ? 'packages' : 'products'}.html">← ${kit ? 'Багцууд' : 'Бүтээгдэхүүн'}</a>
  <div class="split detail"><div><div class="gallery">${images.map((i, n) => `<div ${n ? 'hidden' : ''}>${media(i.image, i.name, !n)}</div>`).join('')}</div>
  ${kit ? `<div class="thumbs">${images.map((i, n) => `<button aria-label="${i.name}" data-thumb="${n}" aria-pressed="${!n}">${media(i.image, i.name)}</button>`).join('')}</div>` : ''}</div>
  <div><h1>${p.name}</h1>${p.price ? `<strong class="headline-price">${money(p.price)}</strong>` : ''}${info}${extra}
- ${kit ? `<div class="warning"><b>Үнэд угсралт ороогүй</b><br>Улаанбаатар · ${installation[p.kw] || missing}</div>` : p.category === 'panels' ? `<p>${panelWarranty}</p>` : ''}
- ${purchase}</div></div>${breakdown}</div>`;
+ ${kit ? `<div class="warning"><b>Үнэд угсралт ороогүй</b><br>${installation[p.kw] ? 'Улаанбаатар · ' + installation[p.kw] : 'Угсралтын үнийг лавлана уу'}</div>` : p.category === 'panels' ? `<p>${panelWarranty}</p>` : ''}
+ ${purchase}</div></div>${breakdown}${specTables(images)}</div>`;
 }
 function page(slug, title, body) {
   write(
@@ -235,4 +246,4 @@ for (const item of catalog) page(item.id, item.name, detail(item));
 const purchasePages = forms(office, loan, sales);
 page('cart', 'Миний сагс', purchasePages.cart);
 page('order', 'Захиалгын хүсэлт', purchasePages.order);
-page('terms', 'Гэрээний нөхцөл', purchasePages.terms);
+page('terms', 'Гэрээ байгуулах тухай', purchasePages.terms);
